@@ -1,0 +1,44 @@
+/*
+  瀑布流布局使用 CSS columns 实现：
+  - 自动根据容器宽度计算列数
+  - 断点对应列数：手机(≤480px)→1列，手机横屏/平板(≤768px)→2列，
+    平板(≤1100px)→3列，桌面→4列，宽屏(≥1500px)→5列
+*/
+.grid {
+  columns: 4 240px;   /* 最多 4 列，每列最小 240px */
+  column-gap: 16px;
+  padding: 0 16px;
+}
+
+/* 每个槽位是 FLIP 动画的作用对象，卡片自身的 transform 留给 3D 倾斜 */
+.slot {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  will-change: transform;
+}
+
+@media (max-width: 1500px) {
+  .grid {
+    columns: 4 200px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    columns: 3 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    columns: 2 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    columns: 1;
+    padding: 0 8px;
+  }
+}

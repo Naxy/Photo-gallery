@@ -1,0 +1,212 @@
+/* 半透明深色遮罩，全屏覆盖 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  background: var(--lb-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.22s ease both;
+}
+
+/* 当前图片模糊放大后的氛围背景 */
+.ambient {
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  width: 116%;
+  height: 116%;
+  object-fit: cover;
+  filter: blur(64px) saturate(1.5) brightness(0.62);
+  opacity: 0.55;
+  transform: scale(1.1);
+  pointer-events: none;
+  user-select: none;
+  animation: ambientIn 0.55s ease both;
+}
+
+@keyframes ambientIn {
+  from { opacity: 0; transform: scale(1.22); }
+  to   { opacity: 0.55; transform: scale(1.1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 图片 + 信息面板的竖向容器 */
+.viewport {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 92vw;
+  max-height: 94vh;
+  animation: zoomIn 0.25s ease both;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* 图片容器 */
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.img {
+  display: block;
+  max-width: 92vw;
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.6);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 切换方向由 App 传入，key 变化触发动画重播 */
+.imgNext { animation: slideNext 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.imgPrev { animation: slidePrev 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes slideNext {
+  from { opacity: 0; transform: translateX(46px) scale(0.94); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes slidePrev {
+  from { opacity: 0; transform: translateX(-46px) scale(0.94); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* 底部信息面板 */
+.info {
+  width: 100%;
+  background: var(--lb-panel);
+  border-radius: 0 0 6px 6px;
+  padding: 10px 16px 12px;
+  color: var(--lb-text);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  backdrop-filter: blur(10px);
+}
+
+.infoMain {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.infoTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--lb-text);
+}
+
+.infoCategory {
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--lb-text);
+}
+
+.infoMeta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--lb-text-muted);
+}
+
+.infoDesc {
+  font-size: 0.85rem;
+  color: var(--lb-text-muted);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+/* 关闭按钮 */
+.closeBtn {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 1001;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s, transform 0.18s;
+}
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: rotate(90deg);
+}
+
+/* 计数器 */
+.counter {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+/* 左右切换按钮共用 */
+.navBtn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1001;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s, opacity 0.18s;
+  user-select: none;
+}
+.navBtn:hover { background: rgba(255, 255, 255, 0.28); }
+.navBtn:disabled { opacity: 0.2; cursor: default; }
+
+.prevBtn { left: 16px; }
+.nextBtn { right: 16px; }
+
+/* 移动端 */
+@media (max-width: 600px) {
+  .navBtn { width: 40px; height: 40px; font-size: 1.6rem; }
+  .prevBtn { left: 6px; }
+  .nextBtn { right: 6px; }
+  .img { max-height: 65vh; }
+}

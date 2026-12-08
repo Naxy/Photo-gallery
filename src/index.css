@@ -1,0 +1,87 @@
+/* 全局主题变量：浅色为默认，<html data-theme="dark"> 时切换为深色 */
+:root {
+  color-scheme: light;
+
+  --bg: #f5f5f5;
+  --bg-glow-1: rgba(109, 94, 252, 0.16);
+  --bg-glow-2: rgba(255, 122, 182, 0.14);
+
+  --text: #222;
+  --text-muted: #7a7a7a;
+  --surface: #ffffff;
+  --surface-soft: #f0f0f0;
+  --surface-alt: #e8e8e8;
+  --border: #d0d0d0;
+  --border-strong: #9a9a9a;
+  --shadow-color: rgba(0, 0, 0, 0.14);
+
+  --accent: #6d5efc;
+  --accent-2: #ff7ab6;
+  --accent-contrast: #ffffff;
+
+  --skeleton-a: #e0e0e0;
+  --skeleton-b: #f3f3f3;
+  --overlay-gradient: rgba(0, 0, 0, 0.74);
+
+  /* 灯箱始终保持深色观感，但两套主题下略有差异 */
+  --lb-overlay: rgba(0, 0, 0, 0.9);
+  --lb-panel: rgba(20, 20, 20, 0.92);
+  --lb-text: #e8e8e8;
+  --lb-text-muted: #aaa;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0d0e14;
+  --bg-glow-1: rgba(124, 102, 255, 0.22);
+  --bg-glow-2: rgba(255, 98, 168, 0.16);
+
+  --text: #ececf6;
+  --text-muted: #9fa0b6;
+  --surface: #1a1b26;
+  --surface-soft: #242635;
+  --surface-alt: #262839;
+  --border: #3a3d52;
+  --border-strong: #787c9a;
+  --shadow-color: rgba(0, 0, 0, 0.55);
+
+  --accent: #9d8bff;
+  --accent-2: #ff8fc4;
+  --accent-contrast: #ffffff;
+
+  --skeleton-a: #242635;
+  --skeleton-b: #323448;
+  --overlay-gradient: rgba(0, 0, 0, 0.8);
+
+  --lb-overlay: rgba(4, 4, 9, 0.92);
+  --lb-panel: rgba(14, 14, 22, 0.94);
+  --lb-text: #f0f0f8;
+  --lb-text-muted: #a8a9bd;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+  transition: background-color 0.35s ease;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* 系统要求减少动态效果时，全局关闭动画与过渡 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
